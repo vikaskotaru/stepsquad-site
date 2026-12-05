@@ -1,14 +1,51 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>:root{color-scheme:light dark}body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px 64px;line-height:1.6;color:#1F2937;background:#fff}
-@media(prefers-color-scheme:dark){body{color:#E5E7EB;background:#0B0B12}a{color:#A5B4FC}}a{color:#4F46E5}h1{font-size:28px}h2{font-size:20px;margin-top:32px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-bottom:16px}.logo{width:36px;height:36px;border-radius:10px;background:#4F46E5;display:grid;place-items:center;color:#fff}
-nav a{margin-right:16px}</style><title>StepSquad Support</title></head><body><div class="brand"><div class="logo">👟</div>StepSquad</div><nav><a href="./">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></nav>
-<h1>StepSquad support</h1>
-<p>StepSquad is a step-challenge app: set a daily goal, challenge friends, and walk more together.</p>
-<h2>Contact</h2><p>Questions, bugs or account help: <a href="mailto:kotharusaivikas@gmail.com">kotharusaivikas@gmail.com</a>. We reply within 2 business days.</p>
-<h2>Common questions</h2>
-<p><strong>My steps look wrong.</strong> StepSquad reads daily totals from Apple Health (iPhone) or Health Connect (Android). Make sure StepSquad has access to Steps in the Health app, then open StepSquad to sync. Steps typed in by hand aren't counted.</p>
-<p><strong>How do I delete my account?</strong> In the app: Settings → Delete account. This permanently removes your account and data.</p>
-<p><strong>How do I report someone?</strong> Long-press them on the Friends tab, or tap them on a challenge leaderboard, then choose Report or Block.</p>
-<h2>Privacy</h2><p>Read our <a href="privacy.html">privacy policy</a>.</p>
+<title>StepSquad: step challenges with friends</title>
+<meta name="description" content="StepSquad turns walking into a game you play with friends. Daily goals, step challenges, levels and badges.">
+<meta property="og:title" content="StepSquad: step challenges with friends"><meta property="og:description" content="Challenge friends, level up and keep your streak alive."><meta property="og:image" content="img/1-today.jpg">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--ink:#111827;--muted:#4B5563;--bg:#fff;--soft:#F5F5FF;--brand:#4F46E5;--brand2:#7C3AED;--card:#fff;--line:#E5E7EB;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#F3F4F6;--muted:#9CA3AF;--bg:#0B0B12;--soft:#14142A;--card:#16162B;--line:#26263F;--brand:#818CF8}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}.brand img{width:36px;height:36px;border-radius:9px}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 56px}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff}.btn.ghost{border:1.5px solid var(--line);color:var(--ink)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.phone{justify-self:center;width:min(300px,80vw);border-radius:36px;box-shadow:0 30px 60px -20px rgba(79,70,229,.45);border:6px solid #111}
+section{padding:56px 0}.soft{background:var(--soft)}
+h2{font-size:clamp(26px,3.5vw,36px);margin:0 0 10px;letter-spacing:-.01em}.sub{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.card .e{font-size:28px}.card h3{margin:8px 0 6px;font-size:18px}.card p{margin:0;color:var(--muted)}
+.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}.shots img{width:220px;flex:none;border-radius:22px;border:1px solid var(--line);scroll-snap-align:start}
+.devices{display:flex;flex-wrap:wrap;gap:10px}.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--muted);margin-right:16px}
+.hero>*{min-width:0}@media(max-width:760px){nav a:first-child{display:none}.hero{grid-template-columns:1fr;padding-top:16px}.grid{grid-template-columns:1fr}nav a{margin-left:12px;font-size:15px}.phone{width:240px}}
+</style></head><body>
+<div class="wrap"><header><a class="brand" href="./"><img src="img/icon.png" alt="">StepSquad</a><nav><a href="#features">Features</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></header>
+<div class="hero"><div><h1>Walking is better <span>with your squad.</span></h1>
+<p class="lead">StepSquad turns your daily steps into a game you play with friends. Set a goal, start a challenge, and see who's ahead today.</p>
+<div class="btns"><a class="btn primary" href="https://testflight.apple.com/join/GPpJez65">Try the iPhone beta</a><a class="btn ghost" href="#features">See how it works</a></div>
+<p class="note">Free. Coming soon to the App Store and Google Play.</p></div>
+<img class="phone" src="img/1-today.jpg" alt="StepSquad Today screen with a daily step ring"></div></div>
+<section class="soft" id="features"><div class="wrap"><h2>Everything you need to keep moving</h2><p class="sub">Simple to start, hard to put down.</p>
+<div class="grid">
+<div class="card"><div class="e">🏁</div><h3>Challenges</h3><p>Most Steps, Race to a Target, Daily Goal streaks, or a Team Goal where everyone's steps add up.</p></div>
+<div class="card"><div class="e">👯</div><h3>Friends</h3><p>Find friends from your contacts or by username, cheer them on, and see who's ahead today.</p></div>
+<div class="card"><div class="e">⚡</div><h3>Levels and badges</h3><p>Earn XP for every step, level up from Newbie to Legend, and collect 22 badges.</p></div>
+<div class="card"><div class="e">🔥</div><h3>Streaks</h3><p>Hit your goal day after day. A friendly nudge arrives before your streak is at risk.</p></div>
+<div class="card"><div class="e">📣</div><h3>Share your wins</h3><p>Turn a win into a card for Instagram, Snapchat, WhatsApp and more, with friends tagged.</p></div>
+<div class="card"><div class="e">🔒</div><h3>Private by design</h3><p>We only read step counts. Your data is never sold or used for ads.</p></div>
+</div></div></section>
+<section><div class="wrap"><h2>A look inside</h2><p class="sub">Swipe to see more.</p>
+<div class="shots"><img src="img/1-today.jpg" alt="Today" loading="lazy"><img src="img/2-challenges.jpg" alt="Challenges" loading="lazy"><img src="img/3-leaderboard.jpg" alt="Leaderboard" loading="lazy"><img src="img/4-friends.jpg" alt="Friends" loading="lazy"><img src="img/5-history.jpg" alt="History" loading="lazy"></div></div></section>
+<section class="soft"><div class="wrap"><h2>Works with what you already wear</h2><p class="sub">Your phone counts steps out of the box. Watches and rings count too.</p>
+<div class="devices"><span class="chip">iPhone</span><span class="chip">Apple Watch</span><span class="chip">Android phones</span><span class="chip">Garmin</span><span class="chip">Fitbit</span><span class="chip">WHOOP</span><span class="chip">Oura</span><span class="chip">Polar</span><span class="chip">Samsung</span></div></div></section>
+<footer><div class="wrap"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><br><br>© 2026 StepSquad</div></footer>
 </body></html>
