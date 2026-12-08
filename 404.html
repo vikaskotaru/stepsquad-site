@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitKinship invite</title>
+<meta property="og:title" content="You're invited to FitKinship"><meta property="og:description" content="Join my step challenge on FitKinship. Walk more, together."><meta property="og:image" content="https://fitkinship.com/img/1-today.jpg">
+<link rel="icon" href="/favicon.png">
+<style>:root{color-scheme:light dark}body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;max-width:480px;margin:0 auto;padding:32px 20px 64px;line-height:1.5;color:#1F2937;background:#fff;text-align:center}
+@media(prefers-color-scheme:dark){body{color:#E5E7EB;background:#0B0B12}.code{background:#1F1F2E!important}.btn.alt{background:#1F1F2E!important;color:#E5E7EB!important}}
+.logo{width:72px;height:72px;border-radius:18px;background:#4F46E5;display:grid;place-items:center;color:#fff;font-size:36px;margin:8px auto 16px}
+h1{font-size:24px;margin:0 0 8px}p{margin:0 0 20px;color:#6B7280}
+.code{font:700 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:4px;background:#EEF2FF;border-radius:12px;padding:16px;margin:0 0 20px}
+.btn{display:block;padding:14px;border-radius:12px;background:#4F46E5;color:#fff;text-decoration:none;font-weight:700;margin:0 0 12px}
+.btn.alt{background:#EEF2FF;color:#4F46E5}small{color:#9CA3AF;display:block;margin-top:20px}a{color:#4F46E5}</style></head>
+<body>
+<div class="logo">👟</div>
+<div id="invite" hidden>
+  <h1 id="title">You're invited to a challenge</h1>
+  <p id="sub">Your friend wants you to join them on FitKinship.</p>
+  <div class="code" id="code"></div>
+  <a class="btn" id="open" href="#">Open in FitKinship</a>
+  <a class="btn alt" id="store" href="#">Get FitKinship</a>
+  <p style="margin-top:8px">New here? Install the app, then open this link again, or tap <strong>Join with code</strong> and enter the code above.</p>
+</div>
+<div id="missing" hidden>
+  <h1>Page not found</h1>
+  <p>This page doesn't exist. <a href="/">Go to FitKinship</a></p>
+</div>
+<small><a href="/">fitkinship.com</a></small>
+<script>
+(function(){
+  var IOS='https://apps.apple.com/app/id6840850990';
+  var ANDROID='https://play.google.com/store/apps/details?id=com.stepsquad.app';
+  var m=location.pathname.match(/^\/(join|friend)\/([A-Za-z0-9]{4,16})\/?$/);
+  if(!m){document.getElementById('missing').hidden=false;return;}
+  var kind=m[1], code=m[2].toUpperCase();
+  document.getElementById('invite').hidden=false;
+  document.getElementById('code').textContent=code;
+  if(kind==='friend'){
+    document.title='Add me on FitKinship';
+    document.getElementById('title').textContent="Let's be step buddies";
+    document.getElementById('sub').textContent='Your friend wants to add you on FitKinship.';
+  }
+  var app='stepsquad://'+kind+'/'+code;
+  document.getElementById('open').href=app;
+  var ua=navigator.userAgent, isAndroid=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document);
+  var store=document.getElementById('store');
+  if(isAndroid){store.href=ANDROID;store.textContent='Get it on Google Play';}
+  else if(isIOS){store.href=IOS;store.textContent='Download on the App Store';}
+  else{store.href='/';store.textContent='Get FitKinship for iPhone or Android';}
+  if(isAndroid||isIOS){setTimeout(function(){location.href=app;},300);}
+})();
+</script>
+</body></html>
